@@ -17,6 +17,7 @@ class ThunderSearchApiTest extends GraphQLTestBase {
    * {@inheritdoc}
    */
   protected static $modules = [
+    'options',
     'search_api',
     'search_api_test',
     'thunder_gqls',

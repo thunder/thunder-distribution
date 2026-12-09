@@ -17,6 +17,7 @@ class EntityIsNewTest extends GraphQLTestBase {
    * {@inheritdoc}
    */
   protected static $modules = [
+    'options',
     'thunder_gqls',
   ];
 
