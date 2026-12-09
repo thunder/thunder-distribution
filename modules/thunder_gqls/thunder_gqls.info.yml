@@ -5,4 +5,5 @@ package: Thunder Optional
 dependencies:
   - graphql:graphql
   - drupal:node
+  - drupal:options
 core_version_requirement: ^11

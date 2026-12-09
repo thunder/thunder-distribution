@@ -4,6 +4,7 @@ type: module
 core_version_requirement: ^11
 dependencies:
   - drupal:image
+  - drupal:options
   - update_helper:update_helper
 package: Thunder
 configure: thunder_media.configuration_form

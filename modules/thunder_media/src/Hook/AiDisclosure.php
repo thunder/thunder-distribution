@@ -8,6 +8,7 @@ use Drupal\Core\Hook\Attribute\Hook;
 use Drupal\Core\Logger\LoggerChannelTrait;
 use Drupal\file\FileInterface;
 use Drupal\media\MediaInterface;
+use Drupal\options\OptionsAllowedValuesInterface;
 use Drupal\thunder_media\AiDisclosureWriterInterface;
 
 /**
@@ -21,6 +22,7 @@ class AiDisclosure {
     protected readonly AiDisclosureWriterInterface $writer,
     protected readonly FileSystemInterface $fileSystem,
     protected readonly ConfigFactoryInterface $configFactory,
+    protected readonly OptionsAllowedValuesInterface $optionsAllowedValues,
   ) {}
 
   /**
@@ -138,7 +140,7 @@ class AiDisclosure {
     }
 
     $field_definition = $media->get('field_digital_source_type')->getFieldDefinition();
-    $allowed_values = options_allowed_values($field_definition->getFieldStorageDefinition(), $media);
+    $allowed_values = $this->optionsAllowedValues->getAllowedValues($field_definition->getFieldStorageDefinition(), $media);
     if (!array_key_exists($existing, $allowed_values)) {
       return NULL;
     }
