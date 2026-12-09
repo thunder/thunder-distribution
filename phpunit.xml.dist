@@ -45,6 +45,20 @@
          value="[&quot;chrome&quot;, { &quot;goog:chromeOptions&quot;: { &quot;w3c&quot;: false } }, &quot;http://localhost:4444/wd/hub&quot;]"/>
   </php>
   <extensions>
+    <!-- Deprecation handler.
+      This extension allows to ignore some deprecations on the project overall,
+      and/or to enable the Symfony debug classloader to trigger deprecations
+      while checking class parameters and return types at class loading time.
+      The configuration defined here can be overridden by defining the
+      environment variable DRUPAL_DEPRECATION_FILTER_CONFIG whose value must be
+      a JSON string containing an array with the same parameter names as keys.
+    -->
+    <bootstrap class="Drupal\TestTools\Extension\DeprecationBridge\DeprecationHandler">
+      <parameter name="enableProjectIgnores" value="true"/>
+      <!-- Relative paths are resolved against Drupal's root directory. -->
+      <parameter name="projectIgnoreFile" value="core/.deprecation-ignore.txt"/>
+      <parameter name="enableDebugClassLoader" value="true"/>
+    </bootstrap>
     <!-- Functional tests HTML output logging. -->
     <bootstrap class="Drupal\TestTools\Extension\HtmlLogging\HtmlOutputLogger">
       <!-- The directory where the browser output will be stored. If a relative
