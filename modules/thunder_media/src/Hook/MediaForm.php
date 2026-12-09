@@ -9,6 +9,7 @@ use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Hook\Attribute\Hook;
 use Drupal\file\FileInterface;
 use Drupal\media\MediaInterface;
+use Drupal\options\OptionsAllowedValuesInterface;
 use Drupal\thunder_media\AiDisclosureWriterInterface;
 
 /**
@@ -20,6 +21,7 @@ class MediaForm {
     protected readonly ConfigFactoryInterface $configFactory,
     protected readonly AiDisclosureWriterInterface $writer,
     protected readonly FileSystemInterface $fileSystem,
+    protected readonly OptionsAllowedValuesInterface $optionsAllowedValues,
   ) {}
 
   /**
@@ -86,7 +88,7 @@ class MediaForm {
     }
 
     $field_definition = $items->getFieldDefinition();
-    $allowed_values = options_allowed_values($field_definition->getFieldStorageDefinition(), $media);
+    $allowed_values = $this->optionsAllowedValues->getAllowedValues($field_definition->getFieldStorageDefinition(), $media);
     if (array_key_exists($existing, $allowed_values)) {
       $element['#default_value'] = $existing;
     }
