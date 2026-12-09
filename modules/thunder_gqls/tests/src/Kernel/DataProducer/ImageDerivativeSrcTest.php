@@ -16,6 +16,7 @@ class ImageDerivativeSrcTest extends GraphQLTestBase {
    * {@inheritdoc}
    */
   protected static $modules = [
+    'options',
     'thunder_gqls',
   ];
 

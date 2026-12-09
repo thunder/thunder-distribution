@@ -25,6 +25,7 @@ class ThunderRedirectTest extends GraphQLTestBase {
    * {@inheritdoc}
    */
   protected static $modules = [
+    'options',
     'thunder_gqls',
     'redirect',
     'path_alias',

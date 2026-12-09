@@ -18,6 +18,7 @@ class ThunderEntityListTest extends GraphQLTestBase {
    * {@inheritdoc}
    */
   protected static $modules = [
+    'options',
     'text',
     'thunder_gqls',
   ];

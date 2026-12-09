@@ -27,6 +27,7 @@ class ThunderMetatagsTest extends GraphQLTestBase {
    * {@inheritdoc}
    */
   protected static $modules = [
+    'options',
     'token',
     'metatag',
     'metatag_open_graph',
