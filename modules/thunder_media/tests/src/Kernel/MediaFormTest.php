@@ -6,6 +6,7 @@ use Drupal\Core\Form\FormState;
 use Drupal\KernelTests\KernelTestBase;
 use Drupal\Tests\thunder\Traits\ThunderKernelTestTrait;
 use Drupal\media\Entity\Media;
+use Drupal\options\OptionsAllowedValuesInterface;
 use Drupal\thunder_media\AiDisclosureWriterInterface;
 use Drupal\thunder_media\Hook\MediaForm;
 
@@ -62,6 +63,7 @@ class MediaFormTest extends KernelTestBase {
       $this->container->get('config.factory'),
       $writer,
       $this->container->get('file_system'),
+      $this->container->get(OptionsAllowedValuesInterface::class),
     );
   }
 

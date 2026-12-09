@@ -5,6 +5,7 @@ namespace Drupal\thunder_gqls\Wrappers;
 use Drupal\Core\DependencyInjection\ContainerInjectionInterface;
 use Drupal\Core\Entity\EntityFieldManagerInterface;
 use Drupal\facets\Entity\Facet;
+use Drupal\options\OptionsAllowedValuesInterface;
 use Drupal\search_api\Query\QueryInterface;
 use Drupal\search_api\Query\ResultSetInterface;
 use Drupal\thunder_gqls\GraphQL\Buffers\SearchApiResultBuffer;
@@ -60,8 +61,14 @@ class SearchApiResponse implements SearchApiResponseInterface, ContainerInjectio
    *   The search api result buffer.
    * @param \Drupal\Core\Entity\EntityFieldManagerInterface $entityFieldManager
    *   The entity type manager.
+   * @param \Drupal\options\OptionsAllowedValuesInterface $optionsAllowedValues
+   *   The options allowed values service.
    */
-  public function __construct(protected SearchApiResultBuffer $buffer, protected EntityFieldManagerInterface $entityFieldManager) {
+  public function __construct(
+    protected SearchApiResultBuffer $buffer,
+    protected EntityFieldManagerInterface $entityFieldManager,
+    protected OptionsAllowedValuesInterface $optionsAllowedValues,
+  ) {
   }
 
   /**
@@ -71,6 +78,7 @@ class SearchApiResponse implements SearchApiResponseInterface, ContainerInjectio
     return new static(
       $container->get('thunder_gqls.buffer.search_api_result'),
       $container->get('entity_field.manager'),
+      $container->get(OptionsAllowedValuesInterface::class),
     );
   }
 
@@ -250,7 +258,7 @@ class SearchApiResponse implements SearchApiResponseInterface, ContainerInjectio
     $fieldConfig = $this->entityFieldManager->getFieldDefinitions('node', $this->bundle);
 
     if (isset($fieldConfig[$fieldName])) {
-      $allowedValues = options_allowed_values($fieldConfig[$fieldName]->getFieldStorageDefinition());
+      $allowedValues = $this->optionsAllowedValues->getAllowedValues($fieldConfig[$fieldName]->getFieldStorageDefinition());
 
       // Use order of allowedValues.
       foreach ($facetResults as $key => $facetResult) {
