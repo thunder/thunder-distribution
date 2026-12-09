@@ -2,7 +2,7 @@ name: Thunder
 type: profile
 description: 'The Drupal based CMS for professional publishing.'
 project: thunder
-core_version_requirement: ~11.4.0
+core_version_requirement: ~11.5.0
 version: '8.4.7'
 
 distribution:
