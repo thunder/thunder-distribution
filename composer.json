@@ -109,7 +109,8 @@
         "caxy/php-htmldiff": "^0.1.14"
     },
     "conflict": {
-        "drupal/gin": "5.0.12"
+        "drupal/gin": "5.0.12",
+        "drupal/inline_entity_form": "^3.1"
     },
     "suggest": {
         "drupal/search_api_solr": "Provides a Apache Solr backend for the Search API module"
