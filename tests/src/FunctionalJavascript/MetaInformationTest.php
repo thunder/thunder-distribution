@@ -171,6 +171,9 @@ class MetaInformationTest extends ThunderJavascriptTestBase {
     $this->selectMedia('field_teaser_media', [$media->id()]);
 
     $this->clickSave();
+    // Wait for the redirect to the node page, otherwise checks on the page can
+    // run against the node add form or fail with stale element references.
+    $this->assertTrue($this->getSession()->wait(10000, "!window.location.pathname.includes('/node/add/') && document.readyState === 'complete'"), 'Node was not saved.');
   }
 
   /**

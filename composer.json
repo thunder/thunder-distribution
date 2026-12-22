@@ -35,7 +35,8 @@
         "installer-name": "thunder",
         "patches": {
             "drupal/core": {
-                "Let users configure the text of the \"Add media\" button": "https://www.drupal.org/files/issues/2021-10-01/3169956-34.patch"
+                "Let users configure the text of the \"Add media\" button": "https://www.drupal.org/files/issues/2021-10-01/3169956-34.patch",
+                "Debounce issue with dialogs": "https://classic.drupal.org/files/issues/2026-12-22/3356667-92.patch"
             },
             "drupal/inline_entity_form": {
                 "Issue #3542076: Empty media entities with simple widget in paragraphs": "https://www.drupal.org/files/issues/2025-08-20/3542076-empty-media-entities-with-simple-widget-in-paragraphs.diff"
