@@ -106,7 +106,10 @@ GQL;
     $this->mockResolver('SearchApiResult', 'total', $this->builder->fromValue(1));
 
     $metadata = $this->defaultCacheMetaData();
-    $metadata->setCacheContexts(Cache::mergeContexts($metadata->getCacheContexts(), ['languages:language_interface', 'user.node_grants:view']));
+    $metadata->setCacheContexts(Cache::mergeContexts(
+      $metadata->getCacheContexts(),
+      ['languages:language_interface', 'user.node_grants:view']
+    ));
     $metadata->addCacheTags(['config:search_api.index.test_index', 'node_list']);
 
     $this->assertResults($query, [], [
