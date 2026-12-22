@@ -39,9 +39,6 @@
             },
             "drupal/inline_entity_form": {
                 "Issue #3542076: Empty media entities with simple widget in paragraphs": "https://www.drupal.org/files/issues/2025-08-20/3542076-empty-media-entities-with-simple-widget-in-paragraphs.diff"
-            },
-            "drupal/gin": {
-                "Issue #3583491: fix using null as an array offset is deprecated": "https://www.drupal.org/files/issues/2026-06-17/3583491.diff"
             }
         }
     },
@@ -68,7 +65,7 @@
         "drupal/field_group": "^4.0",
         "drupal/focal_point": "^2.1.2",
         "drupal/facets": "^3.0.2",
-        "drupal/gin": "^5.0.2",
+        "drupal/gin": "^5.0.17",
         "drupal/graphql": "^5.0@RC",
         "drupal/inline_entity_form": "^3.0.0-rc20",
         "drupal/ivw_integration": "^2.0",
