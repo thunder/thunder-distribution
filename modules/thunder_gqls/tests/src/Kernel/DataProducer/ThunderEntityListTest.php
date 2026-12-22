@@ -2,6 +2,7 @@
 
 namespace Drupal\Tests\thunder_gqls\Kernel\DataProducer;
 
+use Drupal\Core\Cache\Cache;
 use Drupal\node\Entity\Node;
 use Drupal\node\Entity\NodeType;
 use Drupal\Tests\graphql\Kernel\GraphQLTestBase;
@@ -81,7 +82,7 @@ GQL;
     $this->mockResolver('EntityList', 'total', $this->builder->fromValue(1));
 
     $metadata = $this->defaultCacheMetaData();
-    $metadata->setCacheContexts(['user.permissions', 'user.node_grants:view']);
+    $metadata->setCacheContexts(Cache::mergeContexts($metadata->getCacheContexts(), ['user.node_grants:view']));
     $metadata->addCacheTags(['node_list']);
 
     $this->assertResults($query, [], [
@@ -113,7 +114,7 @@ GQL;
     );
 
     $metadata = $this->defaultCacheMetaData();
-    $metadata->setCacheContexts(['user.permissions', 'user.node_grants:view']);
+    $metadata->setCacheContexts(Cache::mergeContexts($metadata->getCacheContexts(), ['user.node_grants:view']));
     $metadata->addCacheTags(['node_list']);
 
     $this->assertResults($query, [], [
@@ -145,7 +146,7 @@ GQL;
     );
 
     $metadata = $this->defaultCacheMetaData();
-    $metadata->setCacheContexts(['user.permissions', 'user.node_grants:view']);
+    $metadata->setCacheContexts(Cache::mergeContexts($metadata->getCacheContexts(), ['user.node_grants:view']));
     $metadata->addCacheTags(['node_list']);
 
     $this->assertResults($query, [], [

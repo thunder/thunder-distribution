@@ -2,6 +2,7 @@
 
 namespace Drupal\Tests\thunder_gqls\Kernel\DataProducer;
 
+use Drupal\Core\Cache\Cache;
 use Drupal\Tests\graphql\Kernel\GraphQLTestBase;
 use Drupal\field\Entity\FieldConfig;
 use Drupal\field\Entity\FieldStorageConfig;
@@ -156,7 +157,7 @@ GQL;
     $this->mockResolver('EntityList', 'total', $this->builder->fromValue(1));
 
     $metadata = $this->defaultCacheMetaData();
-    $metadata->setCacheContexts(['user.permissions', 'user.node_grants:view']);
+    $metadata->setCacheContexts(Cache::mergeContexts($metadata->getCacheContexts(), ['user.node_grants:view']));
     $metadata->addCacheTags(['node_list', 'taxonomy_term:' . $this->parent->id()]);
 
     $this->assertResults($query, [], [
