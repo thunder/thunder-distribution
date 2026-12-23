@@ -1,5 +1,15 @@
 # Changelog
 
+## [8.4.8](https://github.com/thunder/thunder-distribution/tree/8.4.8) 2026-12-23
+
+[Full Changelog](https://github.com/thunder/thunder-distribution/compare/8.4.7...8.4.8)
+
+- Updated Gin to ^5.0.18, added Gin Toolbar ^3.0 as a requirement and removed the Gin patch from
+  [#3583491](https://drupal.org/i/3583491).
+- Restricted Inline Entity Form to 3.0.x.
+- Added a Drupal core patch for a debounce issue with dialogs from [#3356667](https://drupal.org/i/3356667).
+- Added missing node type dependencies to the default anonymous and authenticated role configuration.
+
 ## [8.4.7](https://github.com/thunder/thunder-distribution/tree/8.4.7) 2026-12-11
 
 [Full Changelog](https://github.com/thunder/thunder-distribution/compare/8.4.6...8.4.7)
