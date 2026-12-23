@@ -3,6 +3,8 @@ status: true
 dependencies:
   config:
     - filter.format.basic_html
+    - node.type.article
+    - node.type.news_article
   module:
     - access_unpublished
     - file

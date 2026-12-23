@@ -2,6 +2,7 @@
 
 namespace Drupal\Tests\thunder_gqls\Kernel\DataProducer;
 
+use Drupal\Core\Cache\Cache;
 use Drupal\Tests\graphql\Kernel\GraphQLTestBase;
 use Drupal\search_api\Entity\Index;
 use Drupal\search_api\Entity\Server;
@@ -105,7 +106,10 @@ GQL;
     $this->mockResolver('SearchApiResult', 'total', $this->builder->fromValue(1));
 
     $metadata = $this->defaultCacheMetaData();
-    $metadata->setCacheContexts(['languages:language_interface', 'user.permissions', 'user.node_grants:view']);
+    $metadata->setCacheContexts(Cache::mergeContexts(
+      $metadata->getCacheContexts(),
+      ['languages:language_interface', 'user.node_grants:view']
+    ));
     $metadata->addCacheTags(['config:search_api.index.test_index', 'node_list']);
 
     $this->assertResults($query, [], [
