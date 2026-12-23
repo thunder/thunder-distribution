@@ -32,7 +32,7 @@ filters:
     status: true
     weight: -10
     settings:
-      allowed_html: '<br> <p> <h2 id> <h3 id> <h4 id> <h5 id> <h6 id> <cite> <dl> <dt> <dd> <a hreflang href data-entity-type data-entity-uuid data-entity-substitution> <blockquote cite> <ul type> <ol type start> <strong> <em> <li> <div>'
+      allowed_html: '<a hreflang href data-entity-type data-entity-uuid data-entity-substitution> <blockquote cite> <br> <cite> <dd> <div> <dl> <dt> <em> <h2 id> <h3 id> <h4 id> <h5 id> <h6 id> <li> <ol type start> <p> <strong> <ul type>'
       filter_html_help: false
       filter_html_nofollow: false
   filter_html_image_secure:

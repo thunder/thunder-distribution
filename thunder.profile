@@ -73,6 +73,10 @@ function thunder_finish_installation(array &$install_state): void {
   $user = User::load(1);
   $user->addRole('administrator');
   $user->save();
+
+  // Core stopped adding this message in Drupal 11.5. On earlier versions core
+  // adds the same message, and the messenger does not repeat it.
+  \Drupal::messenger()->addStatus(t('Congratulations, you installed @drupal!', ['@drupal' => 'Thunder']));
 }
 
 /**

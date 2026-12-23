@@ -17,6 +17,7 @@ class ParagraphsBehaviorTest extends GraphQLTestBase {
    * {@inheritdoc}
    */
   protected static $modules = [
+    'options',
     'thunder_gqls',
     'paragraphs',
     'entity_reference_revisions',

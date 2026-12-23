@@ -35,6 +35,8 @@ class EntitiesWithTermTest extends GraphQLTestBase {
    * {@inheritdoc}
    */
   protected static $modules = [
+    'filter',
+    'options',
     'text',
     'taxonomy',
     'thunder_gqls',

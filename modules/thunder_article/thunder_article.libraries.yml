@@ -4,3 +4,6 @@ article-form:
       css/article-form.css: {}
   js:
     js/article-form.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
